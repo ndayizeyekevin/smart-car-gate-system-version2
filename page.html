@@ -194,10 +194,25 @@
             }
 
             function sendCommand(cmd) {
+                const actionMessage = {
+                    open: 'Opening...',
+                    close: 'Closing...',
+                    buzzer_on: 'Turning buzzer on...',
+                    buzzer_off: 'Turning buzzer off...'
+                }[cmd] || 'Processing...';
+
+                updateStatus(actionMessage);
+
                 fetch('/' + cmd)
                     .then(res => res.text())
-                    .then(data => updateStatus(data))
-                    .catch(() => updateStatus('Error'));
+                    .then(data => {
+                        updateStatus(data);
+                        setTimeout(() => location.reload(), 500);
+                    })
+                    .catch(() => {
+                        updateStatus('Error');
+                        setTimeout(() => location.reload(), 500);
+                    });
             }
         </script>
 

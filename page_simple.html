@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESP32 Control</title>
+</head>
+<body style="text-align:center; font-family:Arial; margin-top:50px;">
+<h1>ESP32 Door System</h1>
+
+<button style="background:#16a34a;color:white;padding:15px 30px;margin:10px;border:none;border-radius:8px;cursor:pointer" onclick="fetch('/open')">OPEN</button>
+<button style="background:#dc2626;color:white;padding:15px 30px;margin:10px;border:none;border-radius:8px;cursor:pointer" onclick="fetch('/close')">CLOSE</button>
+<button style="background:#2563eb;color:white;padding:15px 30px;margin:10px;border:none;border-radius:8px;cursor:pointer" onclick="fetch('/buzzer_on')">BUZZER ON</button>
+<button style="background:#6b7280;color:white;padding:15px 30px;margin:10px;border:none;border-radius:8px;cursor:pointer" onclick="fetch('/buzzer_off')">BUZZER OFF</button>
+<br><br>
+<button style="background:#64748b;color:white;padding:15px 30px;margin:10px;border:none;border-radius:8px;cursor:pointer" onclick="let s=10;cd.innerHTML='Refreshing in '+s+'s...';t=setInterval(()=>{s--;cd.innerHTML='Refreshing in '+s+'s...';if(s<=0){clearInterval(t);location.reload();}},1000)">REFRESH (10s)</button>
+<div id="cd"></div>
+</body>
+</html>
