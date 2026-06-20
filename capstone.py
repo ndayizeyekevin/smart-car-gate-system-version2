@@ -53,7 +53,7 @@ class WhatsAppCloudDetector:
         # 📱 WHATSAPP CONFIG
         # ==============================
         self.PHONE_NUMBER_ID = "1194071027118397"
-        self.ACCESS_TOKEN = "EAAVycMOuNLYBRmbJsgQjFnXHSBlfVtbSbwgfvZCESSJg92sXlTCWwbzRtnCEYDZBITaj4UlumXJHr3zZAbe9iRxaKgdNUJon5mUd869nQ1k1AwZBSWyWajgZCOyfBjGQ0SZCZBe1ZB6E3ZCLToUrbZBc7r9PjucIi6pE3jw7GMnwspmo9tTwLQcwp3CZBmc3LUmqgEu9e7wuh5Md3B3ZB8fag6ZAWYIUGcKvZCaLZCaIYkLgTg80TjBOuwZBlZBv3RCz243Cs5YgIaQ0SPRhvZA1l4avplGE4DfyXD"
+        self.ACCESS_TOKEN = "EAAVycMOuNLYBRu14QRZBPihooRITMGMJRhaX4Yb2ZAFzX5Ejigxt9PnoenZB4dKZBaZC1SYrJjUokBmX4QkyZA3qGDs0eBjwd8dxZCJHaZAxXWLpN4bZAcyiQ86sGImmtMTwQ64ZAFfC3fxLUdPK7xZBAasvzEoNUtoxhCIUo15aOHxLZC26VidrLshoG3qIv63zYDX3v3pqBWtJOtqdOT4pqZAdeWLGLNFDbsWdqyTMW2FwtmSiR1QUO5C3ufCr5YZBsplO2deBjDOxTR7l1t8UHXEbcxZBzHf"
         self.RECIPIENT_NUMBER = "250786591604"
 
         self.WHATSAPP_API_URL = f"https://graph.facebook.com/v18.0/{self.PHONE_NUMBER_ID}/messages"
@@ -61,15 +61,15 @@ class WhatsAppCloudDetector:
         # ==============================
         # 🤖 TELEGRAM CONFIG
         # ==============================
-        self.TELEGRAM_BOT_TOKEN = "8736761112:AAEXuyVuYR5uYU-jC6WGwJPyxJghrwaDlwM"
-        self.TELEGRAM_CHAT_ID = "8751831045"
+        self.TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "8760362357:AAHO04Mm87tFBC3kYvPHWk5Gww5AsYudsEo")
+        self.TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "8751831045")
 
         self.TELEGRAM_API_URL = f"https://api.telegram.org/bot{self.TELEGRAM_BOT_TOKEN}/sendMessage"
 
         # ==============================
-        # 🔊 ESP32 CONFIG (FIXED)
+        # 🔊 ESP32 CONFIG (FIXED) IP Address
         # ==============================
-        self.ESP32_IP = "192.168.68.146"
+        self.ESP32_IP = "192.168.0.3"
 
         self.BUZZ_ON_URL = f"http://{self.ESP32_IP}/buzzer_on"
         self.BUZZ_OFF_URL = f"http://{self.ESP32_IP}/buzzer_off"
@@ -153,8 +153,12 @@ class WhatsAppCloudDetector:
         }
 
         try:
-            requests.post(self.TELEGRAM_API_URL, data=data, timeout=10)
-            print("🤖 Telegram sent")
+            resp = requests.post(self.TELEGRAM_API_URL, data=data, timeout=10)
+            result = resp.json()
+            if result.get("ok"):
+                print("🤖 Telegram sent")
+            else:
+                print("❌ Telegram API error:", result)
         except Exception as e:
             print("❌ Telegram error:", e)
 
