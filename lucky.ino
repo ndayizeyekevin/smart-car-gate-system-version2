@@ -73,12 +73,37 @@ void sendTelegram(String message) {
 
   HTTPClient http;
 
+  // URL encode the message to handle special characters
+  String encodedMsg = "";
+  for (int i = 0; i < message.length(); i++) {
+    char c = message[i];
+    if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '-' || c == '_' || c == '.' || c == '~') {
+      encodedMsg += c;
+    } else if (c == ' ') {
+      encodedMsg += "%20";
+    } else if (c == '\n') {
+      encodedMsg += "%0A";
+    } else {
+      encodedMsg += "%";
+      if (c < 16) encodedMsg += "0";
+      encodedMsg += String(c, HEX);
+    }
+  }
+
   String url = "https://api.telegram.org/bot" + botToken +
                "/sendMessage?chat_id=" + chatID +
-               "&text=" + message;
+               "&text=" + encodedMsg;
 
   http.begin(client, url);
-  http.GET();
+  int httpCode = http.GET();
+  
+  if (httpCode == 200) {
+    String response = http.getString();
+    Serial.println("✅ Telegram sent: " + message);
+  } else {
+    Serial.println("❌ Telegram failed (HTTP " + String(httpCode) + "): " + message);
+  }
+  
   http.end();
 }
 
