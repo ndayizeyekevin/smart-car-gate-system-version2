@@ -6,11 +6,11 @@
 #include <ArduinoJson.h>
 
 // ================= WIFI =================
-const char* ssid = "ssid";
-const char* password = "Kigali@231";
+const char* ssid = "Jesus_is_King";
+const char* password = "moi000000";
 
 // ================= TELEGRAM =================
-String botToken = "8760362357:AAHO04Mm87tFBC3kYvPHWk5Gww5AsYudsEo";
+String botToken = "8736761112:AAEXuyVuYR5uYU-jC6WGwJPyxJghrwaDlwM";
 String chatID  = "8751831045";
 
 long lastUpdateId = 0;
